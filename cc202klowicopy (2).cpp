@@ -1,29 +1,8 @@
 #include <iostream>
 using namespace std;
 
-//Function calculates the total price
-float finaltotal(float a[], int b) {
-    float total = 0;
-    for (int i = 0; i < b; i++) {
-        total += a[i];
-    }
-    return total;
-}
-
-//Function calculates the change
-float Change(float a, float b) {
-    return a - b;
-}
-
-int main () {
-   float price[67] = {0,200, 349, 150, 299, 299, 239, 150, 299, 399, 399, 344, 79, 165, 85, 85, 89, 69, 95, 52, 120, 85, 105, 130, 156, 149, 159, 149, 130, 130, 175, 130, 149, 125, 219, 135, 125, 110, 135, 125, 175, 125, 145, 69, 109, 89, 85, 85, 99, 89, 89, 79, 119, 129, 139, 79, 79, 104, 129, 129, 129, 179, 79, 139, 149, 89, 99};
-   float product[5] = {0};
-   int count = 0;
-   float payment;
-
-   // -------------------------------MENU---------------------------------
-   cout << "                                                                     MAKE-UP CATALOGUE!\n ";
-
+//Prints the make-up catalogue menu
+void printMenu() {
    cout << "              CHUCHU BEAUTY                                              ASHLEY SHINE                                        EVER BELINA\n";
    cout << "---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
    cout << "   [1] Lip Products 200php     [7] Eyebrow 150php                   [12] Lip Products 79php     [18] Eyebrow 95php                  [23] Lip Products 130php    [29] Eyebrow 130php\n";
@@ -41,8 +20,50 @@ int main () {
    cout << "   [38] Contour 124php         [44] Eyeshadow Palette 145php       [49] Contour 85php          [55] Eyeshadow Palette 139php        [60] Contour 129php         [66] Eyeshadow Palette 99php  \n";
    cout << "   [39] Concealer 110php                                           [50] Concealer 99php                                             [61] Concealer 179php                                      \n";
    cout << "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------";
-   cout << "\n";
 
+}
+
+//Function calculates the total price
+float finaltotal(float a[], int b) {
+    float Total = 0;
+    for (int i = 0; i < b; i++) {
+        Total += a[i];
+    }
+    return Total;
+}
+
+//Function calculates the change
+float Change(float a, float b) {
+    return a - b;
+}
+
+
+
+
+//-------------------------------MAIN FUNCTION---------------------------------
+int main () {
+   float price[67] = {0,
+    200, 349, 150, 299, 299, 239, 150, 299, 399, 399, 344,   // 1-11
+    79, 165, 85, 85, 89, 69,                                 // 12-17
+    95, 52, 120, 85, 105,                                    // 18-22
+    130, 156, 149, 159, 159, 149,                            // 23-28
+    130, 130, 175, 130, 149,                                 // 29-33
+    125, 219, 135, 125, 124, 110,                            // 34-39
+    135, 125, 175, 125, 145,                                 // 40-44
+    69, 109, 89, 85, 85, 99,                                 // 45-50
+    89, 79, 119, 129, 139,                                   // 51-55
+    79, 104, 129, 129, 129, 179,                             // 56-61
+    79, 139, 149, 89, 99};                                   // 62-66
+   float product[5] = {0};
+   int count = 0;
+   float payment;
+
+
+
+   // -------------------------------MENU---------------------------------
+   cout << "                                                                     MAKE-UP CATALOGUE!\n ";
+   printMenu(); // Calls the printMenu function to display the catalogue
+   cout << "\n";
    cout << "                                                  If you are done viewing please enter your chosen make-up product." << endl;
 
    //-------------------------------USER INPUT---------------------------------
@@ -52,24 +73,36 @@ int main () {
       cin >> selectedProduct; //acts as a placeholder for the price of the product
 
       product[count] = price[selectedProduct]; // Assigns the price of the selected product to the product array
-      count++;
+      count++; // Increment count to keep track of the number of products entered
+
+      if (selectedProduct > 67) {
+         cout << "Invalid product number. Please enter a number between 1 and 66." << endl;
+         i--; // Decrement count to allow the user to re-enter the product
+      }
    }
 
-   //-------------------------------calculates total---------------------------------
 
+
+   //-------------------------------PAYMENT---------------------------------
+   // Assigned variables for total and change to be used in the payment section
+   float total = finaltotal(product, count);
+   float change = Change(payment, total);
+
+
+   //--------------Calculates the total----------------
    cout << "---- Total ----\n" << endl;
-   cout << "Total: " << finaltotal(product, count) << "Php" << endl; // Displays the total price of the products entered by the user
+   cout << "Total: " << total << "Php" << endl; // Displays the total price of the products entered by the user
 
    cout << "Please enter your payment: ";
    cin >> payment;
 
    //loop asks user to enter a valid payment if the payment entered is less than the total price of the products
-   while (payment < finaltotal(product, count)) {
+   while (payment < total) {
       cout << "Insufficient payment. Please enter a valid amount: ";
       cin >> payment;
    }
 
    //Prnts out the change after the payment is accepted
-   cout << "Payment accepted. Your change is: " << Change(payment, finaltotal(product, count)) << "Php" << endl;
+   cout << "Payment accepted. Your change is: " << change << "Php" << endl;
 
 }
