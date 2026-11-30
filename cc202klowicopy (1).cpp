@@ -1,154 +1,108 @@
 #include <iostream>
 using namespace std;
 
-float finaltotal(float price[], int count) {
-    float total = 0;
-    for (int i = 0; i < count; i++) {
-        total += price[i];
-    }
-    return total;
+//Prints the make-up catalogue menu
+void printMenu() {
+   cout << "              CHUCHU BEAUTY                                              ASHLEY SHINE                                        EVER BELINA\n";
+   cout << "---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+   cout << "   [1] Lip Products 200php     [7] Eyebrow 150php                   [12] Lip Products 79php     [18] Eyebrow 95php                  [23] Lip Products 130php    [29] Eyebrow 130php\n";
+   cout << "   [2] Powder Products 349php  [8] Eyeliner 299php                  [13] Powder Products 165php [19] Eyeliner 52php                 [24] Powder Products 156php [30] Eyeliner 130php\n";
+   cout << "   [3] Blush 150php            [9] Foundation 399php                [14] Blush 85php            [20] Foundation 120php              [25] Blush 149php           [31] Foundation 175php \n";
+   cout << "   [4] Bronzer 299php          [10] Mascara & False Lashes 399php   [15] Bronzer 85php          [21] Mascara & False Lashes 85php   [26] Bronzer 159php         [32] Mascara & False Lashes 130php \n" ;
+   cout << "   [5] Contour 299php          [11] Eyeshadow Palette 344php        [16] Contour 89php          [22] Eyeshadow Palette 105php       [27] Contour 159php         [33] Eyeshadow Palette 149php \n";
+   cout << "   [6] Concealer 239php                                             [17] Concealer 69php                                          [28] Concealer 149php                                      \n";
+   cout << "---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+   cout << "                     FOCALLURE                                                           PINKFLASH                                                       SACE LADY                               \n";
+   cout << "   [34] Lip Products 125php    [40] Eyebrow 135php                 [45] Lip Products 69php     [51] Eyebrow 89php                   [56] Lip Products 79php     [62] Eyebrow 79php       \n";
+   cout << "   [35] Powder Products 219php [41] Eyeliner 125php                [46] Powder Products 109php [52] Eyeliner 79php                  [57] Powder Products 104php [63] Eyeliner 139php      \n";
+   cout << "   [36] Blush 135php           [42] Foundation 175php              [47] Blush 89php            [53] Foundation 119php               [58] Blush 129php           [64] Foundation 149php  \n";
+   cout << "   [37] Bronzer 125php         [43] Mascara & False Lashes 125php  [48] Bronzer 85php          [54] Mascara & False Lashes 129php   [59] Bronzer 129php         [65] Mascara & False Lashes 89php  \n" ;
+   cout << "   [38] Contour 124php         [44] Eyeshadow Palette 145php       [49] Contour 85php          [55] Eyeshadow Palette 139php        [60] Contour 129php         [66] Eyeshadow Palette 99php  \n";
+   cout << "   [39] Concealer 110php                                           [50] Concealer 99php                                             [61] Concealer 179php                                      \n";
+   cout << "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------";
+
 }
 
+//Function calculates the total price
+float finaltotal(float a[], int b) {
+    float Total = 0;
+    for (int i = 0; i < b; i++) {
+        Total += a[i];
+    }
+    return Total;
+}
+
+//Function calculates the change
+float Change(float a, float b) {
+    return a - b;
+}
+
+
+
+
+//-------------------------------MAIN FUNCTION---------------------------------
 int main () {
-   //int items[66];
-   float price[66];
+   float price[67] = {0,
+    200, 349, 150, 299, 299, 239, 150, 299, 399, 399, 344,   // 1-11
+    79, 165, 85, 85, 89, 69,                                 // 12-17
+    95, 52, 120, 85, 105,                                    // 18-22
+    130, 156, 149, 159, 159, 149,                            // 23-28
+    130, 130, 175, 130, 149,                                 // 29-33
+    125, 219, 135, 125, 124, 110,                            // 34-39
+    135, 125, 175, 125, 145,                                 // 40-44
+    69, 109, 89, 85, 85, 99,                                 // 45-50
+    89, 79, 119, 129, 139,                                   // 51-55
+    79, 104, 129, 129, 129, 179,                             // 56-61
+    79, 139, 149, 89, 99};                                   // 62-66
+   float product[5] = {0};
    int count = 0;
-   int again = 0;
    float payment;
-   float change;
-   float finaltotal;
+
+
 
    // -------------------------------MENU---------------------------------
    cout << "                                                                     MAKE-UP CATALOGUE!\n ";
-
-    cout << "              CHUCHU BEAUTY                                              ASHLEY SHINE                                        EVER BELINA\n";
-    cout << "   Product No.          Shades                          Product No.          Shades                           Product No.          Shades\n";
-    cout << "---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-    cout << "   [1] Lip Products 200php     [7] Eyebrow 150php                   [12] Lip Products 79php     [18] Eyebrow 95php                  [23] Lip Products 130php    [29] Eyebrow 130php\n";
-    cout << "   [2] Powder Products 349php  [8] Eyeliner 299php                  [13] Powder Products 165php [19] Eyeliner 52php                 [24] Powder Products 156php [30] Eyeliner 130php\n";
-    cout << "   [3] Blush 150php            [9] Foundation 399php                [14] Blush 85php            [20] Foundation 120php              [25] Blush 149php           [31] Foundation 175php \n";
-    cout << "   [4] Bronzer 299php          [10] Mascara & False Lashes 399php   [15] Bronzer 85php          [21] Mascara & False Lashes 85php   [26] Bronzer 159php         [32] Mascara & False Lashes 130php \n" ;
-    cout << "   [5] Contour 299php          [11] Eyeshadow Palette 344php        [16] Contour 89php          [22] Eyeshadow Palette 105php       [27] Contour 159php         [33] Eyeshadow Palette 149php \n";
-    cout << "   [6] Concealer 239php                                             [17] Concealer 69php                                          [28] Concealer 149php                                      \n";
-    cout << "\n";
-    cout << "                     FOCALLURE                                                           PINKFLASH                                                       SACE LADY                               \n";
-    cout << "   [34] Lip Products 125php    [40] Eyebrow 135php                 [45] Lip Products 69php     [51] Eyebrow 89php                   [56] Lip Products 79php     [62] Eyebrow 79php       \n";
-    cout << "   [35] Powder Products 219php [41] Eyeliner 125php                [46] Powder Products 109php [52] Eyeliner 79php                  [57] Powder Products 104php [63] Eyeliner 139php      \n";
-    cout << "   [36] Blush 135php           [42] Foundation 175php              [47] Blush 89php            [53] Foundation 119php               [58] Blush 129php           [64] Foundation 149php  \n";
-    cout << "   [37] Bronzer 125php         [43] Mascara & False Lashes 125php  [48] Bronzer 85php          [54] Mascara & False Lashes 129php   [59] Bronzer 129php         [65] Mascara & False Lashes 89php  \n" ;
-    cout << "   [38] Contour 124php         [44] Eyeshadow Palette 145php       [49] Contour 85php          [55] Eyeshadow Palette 139php        [60] Contour 129php         [66] Eyeshadow Palette 99php  \n";
-    cout << "   [39] Concealer 110php                                           [50] Concealer 99php                                             [61] Concealer 179php                                      \n";
-    cout << "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------";
-    cout << "\n";
-
-    cout << "                                                  If you are done viewing please enter your chosen make-up product." << endl;
+   printMenu(); // Calls the printMenu function to display the catalogue
+   cout << "\n";
+   cout << "                                                  If you are done viewing please enter your chosen make-up product." << endl;
 
    //-------------------------------USER INPUT---------------------------------
-   for (int i = 0; i < 5; i++) {    // Loop allows user to enter up to 5 products
+   for (int i = 0; i < 5; i++) { // Loop allows user to enter up to 5 products
+      int selectedProduct;
       cout << "Please enter product " << i + 1 << ": ";
-      cin >> price[i]; //acts as a placeholder for the price of the product
+      cin >> selectedProduct; //acts as a placeholder for the price of the product
 
-      count++;
+      product[count] = price[selectedProduct]; // Assigns the price of the selected product to the product array
+      count++; // Increment count to keep track of the number of products entered
 
-      // Loop asks user if they want to enter another product if they haven't reached the limit of 5 products
-      if (count < 5){
-         cout << "Do you want to enter another product? Press 1 for yes, 0 for no: ";
-         cin >> again;
-
-         // If user chooses not to enter another product the loop will break and move on to the next section of the program
-         if (again == 0) {
-            break;
-         }
+      if (selectedProduct > 67) {
+         cout << "Invalid product number. Please enter a number between 1 and 66." << endl;
+         i--; // Decrement count to allow the user to re-enter the product
       }
    }
 
-   //-------------------------------for prices----------------------------------------
 
 
- price[1] = 200;
- price[2] = 349;
- price[3] = 150;
- price[4] = 299;
- price[5] = 299;
- price[6] = 239;
- price[7] = 150;
- price[8] = 299;
- price[9] = 399;
- price[10] = 399;
- price[11] = 349;
- price[12] = 79;
- price[13] = 165;
- price[14] = 85;
- price[15] = 85;
- price[16] = 89;
- price[17] = 69;
- price[18] = 95;
- price[19] = 52;
- price[20] = 120;
- price[21] = 85;
- price[22] = 105;
- price[23] = 130;
- price[24] = 156;
- price[25] = 149;
- price[26] = 159;
- price[27] = 149;
- price[28] = 130;
- price[29] = 130;
- price[30] = 175;
- price[31] = 130;
- price[32] = 149;
- price[33] = 125;
- price[34] = 219;
- price[35] = 135;
- price[36] = 125;
- price[37] = 110;
- price[38] = 135;
- price[39] = 125;
- price[40] = 175;
- price[41] = 125;
- price[42] = 145;
- price[43] = 69;
- price[44] = 109;
- price[45] = 89;
- price[46] = 85;
- price[47] = 85;
- price[48] = 99;
- price[49] = 89;
- price[50] = 89;
- price[51] = 79;
- price[52] = 119;
- price[53] = 129;
- price[54] = 139;
- price[55] = 79;
- price[56] = 79;
- price[57] = 104;
- price[58] = 129;
- price[59] = 129;
- price[60] = 129;
- price[61] = 179;
- price[62] = 79;
- price[63] = 139;
- price[64] = 149;
- price[65] = 89;
- price[66] = 99;
+   //-------------------------------PAYMENT---------------------------------
+   // Assigned variables for total and change to be used in the payment section
+   float total = finaltotal(product, count);
+   float change = Change(payment, total);
 
-   //-------------------------------calculates total---------------------------------
 
+   //--------------Calculates the total----------------
    cout << "---- Total ----\n" << endl;
-   cout << "Total: $" << finaltotal << endl; // Displays the total price of the products entered by the user
+   cout << "Total: " << total << "Php" << endl; // Displays the total price of the products entered by the user
 
    cout << "Please enter your payment: ";
    cin >> payment;
 
    //loop asks user to enter a valid payment if the payment entered is less than the total price of the products
-   while (payment < finaltotal) {
+   while (payment < total) {
       cout << "Insufficient payment. Please enter a valid amount: ";
       cin >> payment;
    }
 
-   //calculates change
-   change = payment - finaltotal;
-
-   cout << "Payment accepted. Your change is: " << change << endl;
+   //Prnts out the change after the payment is accepted
+   cout << "Payment accepted. Your change is: " << change << "Php" << endl;
 
 }
